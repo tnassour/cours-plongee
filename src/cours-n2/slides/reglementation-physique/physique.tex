@@ -1,11 +1,355 @@
 \section{Physique}
 
-\begin{frame}{Physique : au programme}
+% ------------------------------------------------------------------
+\subsection{La pression}
+% ------------------------------------------------------------------
+
+\begin{frame}{Pression atmosphérique, relative et absolue}
+    \begin{columns}[c]
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item \textbf{Pression atmosphérique} : le poids de l'air, environ \textbf{1 bar} au niveau de la mer
+                \item \textbf{Pression relative} (ou hydrostatique) : le poids de l'eau, \textbf{+1 bar tous les 10\,m}
+                \item \textbf{Pression absolue} = atmosphérique + relative
+            \end{itemize}
+            \vspace{6pt}
+            \begin{block}{Formule}
+                $P_{abs} = 1 + \dfrac{\text{profondeur (m)}}{10}$ \quad (en bar)
+            \end{block}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            \renewcommand{\arraystretch}{1.3}
+            \begin{tabular}{ccc}
+                \toprule
+                \textbf{Prof.} & \textbf{$P_{rel}$} & \textbf{$P_{abs}$} \\
+                \midrule
+                0\,m & 0 bar & 1 bar \\
+                10\,m & 1 bar & 2 bar \\
+                20\,m & 2 bar & 3 bar \\
+                30\,m & 3 bar & 4 bar \\
+                40\,m & 4 bar & 5 bar \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{Loi de Mariotte}
+% ------------------------------------------------------------------
+
+\begin{frame}{Loi de Mariotte : la pression change les volumes}
+    \begin{columns}[c]
+        \begin{column}{0.52\textwidth}
+            \centering
+            \begin{tikzpicture}[y=0.9cm, font=\small]
+                \fill[uwPanel!70] (-0.2,0.4) rectangle (5.4,-4.4);
+                \draw[uwText, thick] (-0.2,0.4) -- (5.4,0.4);
+                \foreach \d/\p/\v/\r [count=\i] in {0/1/12/0.80, 10/2/6/0.635, 20/3/4/0.555, 30/4/3/0.505} {
+                    \pgfmathsetmacro{\y}{-\i*1.05+0.95}
+                    \node[anchor=west, uwText] at (-0.1,\y) {\d\,m};
+                    \node[anchor=west, uwMuted] at (0.9,\y) {\p\ bar};
+                    \fill[uwAccent] (3.0,\y) circle (\r*0.62);
+                    \node[anchor=west, uwText] at (3.75,\y) {\v\,L};
+                }
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \begin{block}{Loi de Mariotte}
+                À température constante, le volume d'un gaz est inversement proportionnel à sa pression :
+                \[ P_1 \times V_1 = P_2 \times V_2 \]
+            \end{block}
+            \vspace{4pt}
+            Un ballon de 12\,L en surface ne fait plus que 6\,L à 10\,m, 4\,L à 20\,m, 3\,L à 30\,m.
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Les plus fortes variations sont près de la surface}
     \begin{itemize}
-        \item Pression absolue, relative et hydrostatique
-        \item Loi de Mariotte : variations de volume
-        \item Flottabilité et lestage en profondeur
-        \item Consommation et autonomie (L/min et bar/min), marge de sécurité, panne d'air
-        \item Pressions partielles et seuils de toxicité des gaz (PE40)
+        \item De 0 à 10\,m, la pression \textbf{double} : le volume est divisé par 2
+        \item De 30 à 40\,m, la pression passe de 4 à 5 bar : le volume ne perd qu'un quart
+    \end{itemize}
+    \vspace{6pt}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{À la descente}
+                \begin{itemize}
+                    \item Les volumes d'air diminuent
+                    \item Équilibrer les oreilles et le masque tôt et souvent
+                    \item La combinaison s'écrase : on devient plus lourd
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{À la remontée}
+                \begin{itemize}
+                    \item Les volumes d'air augmentent
+                    \item Purger le gilet, ne jamais bloquer sa respiration
+                    \item Ralentir dans les derniers mètres
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{6pt}
+    \small Ces variations expliquent les barotraumatismes, étudiés dans le cours suivant.
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{Flottabilité et lestage}
+% ------------------------------------------------------------------
+
+\begin{frame}{Le principe d'Archimède}
+    \begin{columns}[c]
+        \begin{column}{0.5\textwidth}
+            \begin{block}{Principe d'Archimède}
+                Tout corps plongé dans un liquide reçoit une poussée verticale, vers le haut,
+                égale au poids du volume de liquide déplacé.
+            \end{block}
+            \vspace{4pt}
+            \[ \text{Poids apparent} = \text{Poids réel} - \text{Poussée} \]
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \renewcommand{\arraystretch}{1.35}
+            \begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.3cm}}
+                \toprule
+                \textbf{Si\ldots} & \textbf{Flottabilité} \\
+                \midrule
+                Poussée $>$ poids & Positive : on remonte \\
+                Poussée $=$ poids & Nulle : on est stable \\
+                Poussée $<$ poids & Négative : on coule \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+    \end{columns}
+    \vspace{8pt}
+    L'eau de mer est plus dense que l'eau douce : à équipement égal, elle porte davantage.
+\end{frame}
+
+\begin{frame}{Flottabilité et profondeur}
+    \begin{itemize}
+        \item En descendant, la combinaison et l'air du gilet sont comprimés (Mariotte)
+        \item Le volume du plongeur diminue, donc la poussée d'Archimède aussi
+        \item \textbf{On devient plus lourd en profondeur} : il faut ajouter de l'air dans le gilet
+        \item À la remontée, c'est l'inverse : purger régulièrement pour ne pas être aspiré vers la surface
+    \end{itemize}
+    \vspace{6pt}
+    \begin{block}{Gilet et poumon ballast}
+        Le gilet compense les grandes variations, le poumon ballast affine la stabilisation.
+        Plus on va profond, plus le réglage demande d'attention : les 40\,m du PE40 l'exigent.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Bien se lester}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Le bon lestage}
+                \begin{itemize}
+                    \item Stable au palier de 3\,m, gilet vide, \textbf{bloc presque vide}
+                    \item Le bloc s'allège en se vidant : environ 1,2\,kg pour 1000\,L consommés
+                    \item À vérifier à chaque changement : combinaison, bloc, eau douce ou salée
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Le surlestage}
+                \begin{itemize}
+                    \item Beaucoup d'air dans le gilet, donc de grandes variations de volume
+                    \item Stabilisation difficile, palmage plus fort
+                    \item Effort, \textbf{essoufflement}, consommation en hausse
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{8pt}
+    \small En mer, il faut plus de lest qu'en lac ou en carrière pour le même équipement.
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{Consommation et autonomie}
+% ------------------------------------------------------------------
+
+\begin{frame}{On consomme plus en profondeur}
+    \begin{columns}[c]
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item Le détendeur fournit l'air \textbf{à la pression ambiante}
+                \item À chaque inspiration, on prélève donc plus d'air du bloc en profondeur
+                \item Consommation en profondeur = consommation en surface $\times$ $P_{abs}$
+            \end{itemize}
+            \vspace{4pt}
+            \small Exemple : un plongeur qui consomme 20\,L/min en surface.
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            \renewcommand{\arraystretch}{1.3}
+            \begin{tabular}{ccc}
+                \toprule
+                \textbf{Prof.} & \textbf{$P_{abs}$} & \textbf{Conso.} \\
+                \midrule
+                Surface & 1 bar & 20 L/min \\
+                Palier 3\,m & 1,3 bar & 26 L/min \\
+                10\,m & 2 bar & 40 L/min \\
+                20\,m & 3 bar & 60 L/min \\
+                40\,m & 5 bar & 100 L/min \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+    \end{columns}
+    \vspace{6pt}
+    \begin{block}{À retenir}
+        À 40\,m, un bloc se vide 5 fois plus vite qu'en surface.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Calculer son autonomie}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \textbf{Données}
+            \begin{itemize}
+                \item Bloc de 12\,L gonflé à 200\,bar
+                \item Réserve demandée par le DP : 50\,bar
+                \item Consommation en surface : 20\,L/min
+            \end{itemize}
+            \vspace{4pt}
+            \textbf{Air disponible}
+            \[ (200 - 50) \times 12 = 1800\ \text{L} \]
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \textbf{Durée au fond}
+            \begin{itemize}
+                \item À 20\,m : $1800 \div 60 = $ \textbf{30\,min}
+                \item À 40\,m : $1800 \div 100 = $ \textbf{18\,min}
+            \end{itemize}
+            \vspace{6pt}
+            \small Sans compter la descente, la remontée, ni les paliers.
+        \end{column}
+    \end{columns}
+    \vspace{8pt}
+    \begin{block}{Les calculs servent à comprendre}
+        Au N2, ils montrent l'effet de la profondeur ; ils ne sont pas un outil d'évaluation.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Raisonner en bar par minute}
+    \begin{itemize}
+        \item Le manomètre affiche des \textbf{bars}, pas des litres
+        \item Consommation en bar/min = consommation en L/min $\div$ volume du bloc
+    \end{itemize}
+    \vspace{6pt}
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{lcc}
+        \toprule
+        \textbf{Bloc de 12\,L} & \textbf{L/min} & \textbf{bar/min} \\
+        \midrule
+        À 20\,m & 60 & 5 \\
+        À 40\,m & 100 & environ 8 \\
+        Au palier de 3\,m & 26 & environ 2 \\
+        \bottomrule
+    \end{tabular}
+    \vspace{8pt}
+
+    \raggedright
+    Exemple : à 20\,m, 10 minutes coûtent environ 50\,bar ; un palier de 3\,min à 3\,m environ 7\,bar.
+\end{frame}
+
+\begin{frame}{Marge de sécurité et panne d'air}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Ce qui augmente la consommation}
+                \begin{itemize}
+                    \item La profondeur
+                    \item L'effort, le courant, le surlestage
+                    \item Le froid, le stress
+                    \item Une fuite ou un débit continu
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Prévenir la panne d'air}
+                \begin{itemize}
+                    \item Consulter son manomètre souvent, d'autant plus qu'on est profond
+                    \item Annoncer sa pression au GP ou à ses équipiers
+                    \item Respecter la pression de retour et de fin de plongée fixée
+                    \item Garder une réserve pour la remontée, le palier et l'imprévu
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{6pt}
+    \small En autonomie, on surveille aussi la consommation de ses équipiers : la panne d'air de l'un concerne toute la palanquée.
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{Pressions partielles (PE40)}
+% ------------------------------------------------------------------
+
+\begin{frame}{Loi de Dalton : les pressions partielles}
+    \begin{columns}[c]
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item L'air contient environ \textbf{80\,\% d'azote} et \textbf{20\,\% d'oxygène}
+                \item Chaque gaz exerce une part de la pression : sa \textbf{pression partielle}
+            \end{itemize}
+            \vspace{4pt}
+            \begin{block}{Loi de Dalton}
+                \[ P_p = P_{abs} \times \%\ \text{du gaz} \]
+            \end{block}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            \renewcommand{\arraystretch}{1.3}
+            \begin{tabular}{cccc}
+                \toprule
+                \textbf{Prof.} & \textbf{$P_{abs}$} & \textbf{$P_pN_2$} & \textbf{$P_pO_2$} \\
+                \midrule
+                0\,m & 1 & 0,8 & 0,2 \\
+                20\,m & 3 & 2,4 & 0,6 \\
+                40\,m & 5 & 4,0 & 1,0 \\
+                60\,m & 7 & 5,6 & 1,4 \\
+                \bottomrule
+            \end{tabular}
+
+            \small (en bar)
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Les seuils de toxicité}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Azote : la narcose}
+                \begin{itemize}
+                    \item Plus la $P_pN_2$ augmente, plus l'azote a un effet narcotique
+                    \item Effets possibles dès 30 à 40\,m, très variables selon les personnes et les jours
+                    \item Une des raisons de la limite de 60\,m à l'air
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Oxygène : vital, puis toxique}
+                \begin{itemize}
+                    \item En dessous de 0,16\,bar : hypoxie
+                    \item Au-dessus de 1,6\,bar : risque de crise hyperoxique (effet Paul Bert)
+                    \item À l'air, 1,6\,bar est atteint vers 70\,m
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{8pt}
+    \small La narcose et sa prévention sont détaillées dans le cours ADD et dangers du milieu.
+\end{frame}
+
+\begin{frame}{Physique : à retenir}
+    \begin{itemize}
+        \item $P_{abs} = 1 + \text{profondeur}/10$ : +1 bar tous les 10\,m
+        \item \textbf{Mariotte} : $P \times V$ = constante ; les plus fortes variations sont près de la surface
+        \item \textbf{Archimède} : on s'alourdit en profondeur, on s'allège en remontant
+        \item Se lester juste : stable au palier avec un bloc presque vide
+        \item La consommation est multipliée par la pression absolue
+        \item Surveiller son manomètre et sa marge pour prévenir la panne d'air
+        \item \textbf{Dalton} (PE40) : $P_p = P_{abs} \times \%$ ; narcose et toxicité de l'oxygène augmentent avec la profondeur
     \end{itemize}
 \end{frame}
