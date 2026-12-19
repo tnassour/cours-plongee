@@ -3,107 +3,32 @@
 \usepackage[french]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
 \usepackage{graphicx}
 \usepackage{amsmath}
 \usepackage{hyperref}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{tikz}
 \usetikzlibrary{shapes, arrows.meta, positioning, fit, backgrounds, calc, decorations.pathmorphing, shapes.geometric, shapes.multipart}
 
 \usepackage{subfiles}
 
 % =======================
-% Thème FFESSM "perso"
+% Thème Underwater (repo diving-beamer-template)
 % =======================
-\usetheme{Madrid}
-\usecolortheme{whale}
-
-% Couleurs type FFESSM
-\definecolor{ffessmblue}{RGB}{0,70,140}
-\definecolor{ffessmlight}{RGB}{220,235,247}
-\definecolor{ffessmred}{RGB}{190,30,45}
-\definecolor{ffessmdarkblue}{RGB}{0,55,110}
-
-\setbeamercolor{structure}{fg=ffessmblue}
-\setbeamercolor{title}{fg=white,bg=ffessmblue}
-\setbeamercolor{frametitle}{fg=white,bg=ffessmblue}
-\setbeamercolor{block title}{bg=ffessmblue,fg=white}
-\setbeamercolor{block body}{bg=ffessmlight,fg=black}
-\setbeamercolor{section in head/foot}{bg=ffessmdarkblue,fg=white}
-\setbeamercolor{author in head/foot}{bg=ffessmdarkblue,fg=white}
-
-\setbeamertemplate{navigation symbols}{}
-
-% --- Définition des couleurs (Palette Sémantique) ---
-% Fond des boîtes supérieures (Causes/Infractions)
-\definecolor{FillCause}{RGB}{250, 215, 200} 
-% Fond des boîtes centrales (Types de responsabilité)
-\definecolor{FillConcept}{RGB}{0, 145, 200} 
-% Couleur principale (Texte, Bordures, Flèches)
-\definecolor{PrimaryColor}{RGB}{0, 50, 120}  
-% Arrière-plan général du diagramme
-\definecolor{CanvasBg}{RGB}{235, 240, 235}    
-% Couleur d'alerte/emphase
-\definecolor{AlertColor}{RGB}{220, 20, 60}
-
-% =======================
-% Header with CST logo
-% =======================
-% Put CST logo inside the existing title bar (frametitle)
-% --- FrameTitle: title left, CST logo hard-right
-\setbeamertemplate{frametitle}{
-  \nointerlineskip
-  \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.2ex]{frametitle}
-    \begin{minipage}[c]{0.90\paperwidth}
-      \hspace{0.4cm}\insertframetitle
-    \end{minipage}%
-    \begin{minipage}[c]{0.10\paperwidth}
-      \raggedleft
-      \includegraphics[height=2.5ex]{images/logo_cst}\hspace{0.4cm}
-    \end{minipage}
-  \end{beamercolorbox}
-}
-
-% Bandeau section (en haut) sur toutes les pages
-\setbeamertemplate{headline}{
-  \begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1ex,left]{section in head/foot}
-    \hspace{0.5cm}\scriptsize\bfseries \insertsectionhead
-  \end{beamercolorbox}
-}
-
-% Pied de page personnalisé
-\setbeamertemplate{footline}{%
-  \leavevmode%
-  \hbox{%
-    \begin{beamercolorbox}[wd=.70\paperwidth,ht=2.5ex,dp=1.25ex,left]{author in head/foot}%
-      \hspace*{1em}\insertshortauthor{} — \insertshorttitle{}
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.30\paperwidth,ht=2.5ex,dp=1.25ex,center]{date in head/foot}%
-      \insertframenumber{} / \inserttotalframenumber
-    \end{beamercolorbox}%
-  }%
-}
+\usepackage[showclublogo, transparentlogo]{beamerthemeUnderwater}
+\ffessmlogo{images/logo_ffessm.png}
+\clublogo{images/logo_cst.png}
 
 % =======================
 % Infos titre
 % =======================
-\title[Formation Théorique N2]{Formation Théorique Niveau 2}
-\author[Théo NASSOUR]{Théo NASSOUR\\\small Stagiaire MF1}
+\title[Formation théorique N2]{Formation théorique Niveau 2}
+\subtitle{Plongeur autonome à 20 m (PA20) | Plongeur encadré à 40 m (PE40)}
+\author[Théo NASSOUR]{Théo NASSOUR — Stagiaire MF1}
 \institute[CST]{CST — Club Subaquatique Thiernois}
-\date[]{\today}
+\date{\today}
 
-% Configuration de l'affichage
-\setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{items}[circle]
-
-% Logos sur la page de titre
-\titlegraphic{%
-  \includegraphics[height=1.4cm]{images/logo_cst}\hfill
-  \includegraphics[height=2cm]{images/logo_ffessm}
-}
-
-% Pour avoir un peu plus d'espace
 \setlength{\parskip}{4pt}
 
 \makeatletter
@@ -126,14 +51,17 @@
   % Enregistre le numéro de partie, le nom et la page dans le fichier .parttoc
   \addtocontents{parttoc}{\protect\beamer@partintoc{\the\c@part}{\beamer@parttocname}{\the\c@page}}%
   % This adds a slide with the Part title automatically when you use \part{}
-  \begin{frame}
-    \centering
-    % On recrée le bloc bleu manuellement pour garder le style
-    \begin{beamercolorbox}[sep=16pt,center,shadow=true,rounded=true]{part title}
-      \usebeamerfont{part title}
-      \insertpart\par
-    \end{beamercolorbox}
-  \end{frame}
+  {
+    \setbeamertemplate{footline}{}
+    \begin{frame}
+      \vfill
+      \centering
+      {\uwheadingfont\usebeamerfont{title}\usebeamercolor[fg]{title}\insertpart\par}
+      \vspace{6pt}
+      \textcolor{uwAccentRed}{\rule{3.2cm}{2pt}}\par
+      \vfill
+    \end{frame}
+  }
 }
 
 % Création de la commande pour afficher ce sommaire
@@ -166,7 +94,7 @@
     \setbeamertemplate{headline}{}
     \begin{frame}
       \frametitle{Table des matières}
-      \tableofcontents[currentsection]
+      \tableofcontents[currentsection, hideothersubsections]
     \end{frame}
   }
 }
@@ -174,13 +102,9 @@
 \begin{document}
 
 % Page de titre
-{
-  \setbeamertemplate{headline}{}
-  \setbeamertemplate{footline}{}
-  \begin{frame}
-    \titlepage
-  \end{frame}
-}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
 
 % Table des matières
 {
@@ -195,6 +119,10 @@
 % On remet à 1 immédiatement après pour que la suite fonctionne
 \setcounter{tocdepth}{1}
 
-\subfile{slides/decompression/decompression.tex}
+\subfile{slides/reglementation-physique/reglementation-physique.tex}
+\subfile{slides/barotraumatismes/barotraumatismes.tex}
+\subfile{slides/add-dangers-milieu/add-dangers-milieu.tex}
+\subfile{slides/ordinateur-desaturation/ordinateur-desaturation.tex}
+\subfile{slides/materiel-revision/materiel-revision.tex}
 
 \end{document}

@@ -1,0 +1,323 @@
+\section{Réglementation}
+
+% ------------------------------------------------------------------
+\subsection{Le cadre de la plongée}
+% ------------------------------------------------------------------
+
+\begin{frame}{Qui fixe les règles ?}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Le Code du sport}
+                \begin{itemize}
+                    \item S'applique à tous les clubs et structures
+                    \item Articles A322-71 à A322-101 et annexes
+                    \item Espaces, aptitudes, encadrement, matériel
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{La FFESSM}
+                \begin{itemize}
+                    \item Délégataire du ministère des Sports
+                    \item Manuel de formation technique (MFT)
+                    \item Cursus, brevets, conditions de délivrance
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{4pt}
+    \begin{block}{Le directeur de plongée (DP)}
+        Présent sur le site, il organise la plongée, fixe les consignes et déclenche les secours.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Les espaces d'évolution}
+    \begin{columns}[c]
+        \begin{column}{0.42\textwidth}
+            \centering
+            \begin{tikzpicture}[x=1cm, y=0.085cm, font=\small]
+                % échelle de profondeur
+                \fill[uwAccent2!25] (0,0) rectangle (1.2,-20);
+                \fill[uwAccent!55] (0,-20) rectangle (1.2,-40);
+                \fill[uwPanel] (0,-40) rectangle (1.2,-60);
+                \draw[uwText, thick] (0,0) -- (1.6,0);
+                \foreach \d in {6,12,20,40,60} {
+                    \draw[uwMuted] (0,-\d) -- (1.3,-\d);
+                    \node[anchor=west, uwText] at (1.35,-\d) {\d\,m};
+                }
+                \node[anchor=west, uwText] at (1.35,0) {0\,m};
+                % prérogatives N2
+                \draw[uwAccentRed, line width=2pt, -{Latex}] (-0.35,0) -- (-0.35,-20)
+                    node[midway, left, uwText, align=right, font=\footnotesize] {PA20\\autonome};
+                \draw[uwAccent2, line width=2pt, -{Latex}] (-1.9,0) -- (-1.9,-40)
+                    node[midway, left, uwText, align=right, font=\footnotesize] {PE40\\avec GP};
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.54\textwidth}
+            \begin{itemize}
+                \item Le Code du sport découpe la profondeur en espaces :
+                    0--6, 0--12, 0--20, 0--40, 0--60\,m (puis 70, 80 et au-delà aux mélanges)
+                \item \textbf{La plongée à l'air est limitée à 60\,m}
+                \item Chaque aptitude donne accès à un espace, encadré (PE) ou autonome (PA)
+                \item Le DP peut toujours fixer une limite plus restrictive
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{Prérogatives du plongeur N2}
+% ------------------------------------------------------------------
+
+\begin{frame}{Le N2 : deux qualifications}
+    \centering
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{5.3cm}}
+        \toprule
+        & \textbf{PE40} & \textbf{PA20} \\
+        \midrule
+        Espace & 0 à 40\,m & 0 à 20\,m \\
+        Palanquée & Encadrée par un Guide de Palanquée (GP), 4 plongeurs maximum + le GP & En autonomie, avec 1 ou 2 équipiers au moins PA20 (3 plongeurs maximum) \\
+        Âge minimum & 14 ans & 15 ans en formation, 16 ans pour plonger en autonomie \\
+        Décision & Sur décision du DP & Sur décision du DP \\
+        \bottomrule
+    \end{tabular}
+    \vspace{8pt}
+
+    \raggedright
+    Obtenir les deux qualifications donne le brevet et la carte de \textbf{plongeur Niveau 2}.
+\end{frame}
+
+\begin{frame}{Les jeunes plongeurs}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{PE40 avant 16 ans}
+                \begin{itemize}
+                    \item Plongées \textbf{sans palier obligatoire} avec son moyen de désaturation
+                    \item 2 plongées par jour maximum, \textbf{3\,h d'intervalle} minimum
+                    \item 2\textsuperscript{e} plongée limitée à \textbf{20\,m} si la 1\textsuperscript{re} a dépassé 30\,m
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{PA20 de 16 à 18 ans}
+                \begin{itemize}
+                    \item \textbf{Autorisation éclairée} du responsable légal
+                    \item Les équipiers sont \textbf{informés} de la présence d'un mineur
+                    \item Organisation sécurisée par un DP présent sur le site
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{8pt}
+    \small Code du sport, article A322-73 (modifié en octobre 2025) et MFT N2.
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{Documents pour plonger}
+% ------------------------------------------------------------------
+
+\begin{frame}{Les documents à présenter}
+    \begin{itemize}
+        \item \textbf{Licence FFESSM} en cours de validité
+            \begin{itemize}
+                \item Inclut l'assurance en responsabilité civile
+                \item Saison fédérale : du 1\textsuperscript{er} septembre au 31 décembre de l'année suivante
+            \end{itemize}
+        \item \textbf{Certificat médical (CACI)}
+            \begin{itemize}
+                \item Annuel, établi par tout médecin, de moins d'un an le jour de la plongée
+                \item Suspendu en cas d'accident de plongée ou de changement de l'état de santé
+                \item Reprise après accident : médecin fédéral, médecin du sport ou DU de médecine subaquatique
+            \end{itemize}
+        \item \textbf{Justificatif de niveau} : carte de niveau ou diplôme
+        \item \textbf{Carnet de plongée} : prouve l'expérience, notamment hors de son club
+            \begin{itemize}
+                \item Carnet de plongée numérique FFESSM
+            \end{itemize}
+    \end{itemize}
+    \vspace{2pt}
+    \small Sans justificatif, le DP peut évaluer le plongeur lors d'une ou plusieurs plongées (A322-77).
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{Matériel obligatoire}
+% ------------------------------------------------------------------
+
+\begin{frame}{Le matériel obligatoire (Code du sport A322-80)}
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \small
+    \begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{9.6cm}}
+        \toprule
+        \textbf{Qui ?} & \textbf{Quoi ?} \\
+        \midrule
+        Tous les plongeurs & Un \textbf{manomètre} (ou système équivalent) sur chaque bouteille \\
+        & En milieu naturel : un \textbf{gilet} (système gonflable) pour regagner la surface et s'y maintenir \\
+        \midrule
+        Plongeur encadré \textbf{au-delà de 20\,m} et plongeur \textbf{autonome} & Une \textbf{source d'air de secours} (octopus) pour alimenter un équipier sans partage d'embout \\
+        & Un \textbf{moyen de contrôle} de sa plongée et de sa remontée (ordinateur) \\
+        \midrule
+        Chaque palanquée & Un \textbf{parachute de palier} (milieu naturel) \\
+        \midrule
+        Le guide de palanquée & Deux sorties et deux détendeurs complets, un gilet, un moyen de contrôle pour la palanquée \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+\begin{frame}{En pratique pour le N2}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{En PE40}
+                \begin{itemize}
+                    \item Jusqu'à 20\,m : manomètre et gilet
+                    \item Au-delà de 20\,m : en plus, octopus et ordinateur
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{En PA20}
+                \begin{itemize}
+                    \item Manomètre, gilet, octopus et ordinateur pour chacun
+                    \item Un parachute de palier pour la palanquée
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{10pt}
+    \begin{block}{Recommandé}
+        Couteau ou coupe-fil, lampe, compas, tablette : selon le site et les consignes du DP.
+    \end{block}
+    \vspace{4pt}
+    \small Le matériel est régulièrement vérifié et correctement entretenu (A322-81).
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{Autonomie et responsabilités}
+% ------------------------------------------------------------------
+
+\begin{frame}{Plonger en autonomie}
+    \begin{itemize}
+        \item Pas de guide : \textbf{les équipiers sont coresponsables} de la palanquée
+        \item Le DP fixe le cadre : profondeur, durée, pression de fin, paliers, durée totale de remontée
+        \item La palanquée planifie la plongée \textbf{dans ce cadre}, ensemble, avant la mise à l'eau
+        \item En immersion : surveillance mutuelle, communication, contrôle régulier de l'air et de la désaturation
+        \item Retour : vitesse de remontée, palier, sortie de l'eau en sécurité
+    \end{itemize}
+    \vspace{6pt}
+    \begin{block}{À retenir}
+        En autonomie, chacun est responsable de lui-même \textbf{et} de ses équipiers.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Responsabilités et assurances}
+    \centering
+    \begin{tikzpicture}[
+        font=\small,
+        cause/.style={align=center, fill=uwPanel, draw=uwAccent, text=uwText, text width=3.6cm, minimum height=1.1cm, rounded corners=3pt},
+        concept/.style={align=center, fill=uwAccent, text=uwBg, text width=3.6cm, minimum height=1.1cm, font=\bfseries\small, rounded corners=3pt},
+        desc/.style={align=center, text=uwText, text width=3.8cm},
+        arrow/.style={-{Latex[length=2.5mm]}, thick, uwAccent2},
+        node distance=0.55cm and 0.6cm
+    ]
+        \node[cause] (c1) {Infraction à la loi\\(mise en danger d'autrui\ldots)};
+        \node[concept, below=of c1] (r1) {Responsabilité\\pénale};
+        \node[desc, below=of r1] (d1) {Sanction : amende, prison\\Non assurable};
+
+        \node[cause, right=of c1] (c2) {Dommage causé\\à un tiers};
+        \node[concept, below=of c2] (r2) {Responsabilité\\civile};
+        \node[desc, below=of r2] (d2) {Réparer le dommage\\Assurance RC\\\textcolor{uwAccent2}{\textbf{incluse dans la licence}}};
+
+        \node[cause, right=of c2] (c3) {Accident sans\\tiers responsable};
+        \node[concept, below=of c3] (r3) {Dommage\\personnel};
+        \node[desc, below=of r3] (d3) {Assurance individuelle\\accident\\\textcolor{uwAccent2}{\textbf{facultative}, conseillée}};
+
+        \foreach \i in {1,2,3} {
+            \draw[arrow] (c\i) -- (r\i);
+            \draw[arrow] (r\i) -- (d\i);
+        }
+    \end{tikzpicture}
+    \vspace{4pt}
+
+    \raggedright
+    \small Le plongeur autonome qui ne respecte pas la réglementation ou les consignes du DP
+    engage sa propre responsabilité, civile et pénale.
+\end{frame}
+
+% ------------------------------------------------------------------
+\subsection{La FFESSM et les ressources}
+% ------------------------------------------------------------------
+
+\begin{frame}{L'organisation de la FFESSM}
+    \begin{columns}[c]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \begin{tikzpicture}[
+                lvl/.style={align=center, fill=uwPanel, draw=uwAccent, text=uwText, text width=4.6cm, minimum height=0.85cm, rounded corners=3pt, font=\small},
+                arrow/.style={-{Latex[length=2mm]}, thick, uwAccent2},
+                node distance=0.35cm
+            ]
+                \node[lvl] (n) {\textbf{FFESSM} (national)\\Marseille};
+                \node[lvl, below=of n] (r) {\textbf{Comité régional}\\FFESSM Auvergne-Rhône-Alpes};
+                \node[lvl, below=of r] (d) {\textbf{Comité départemental}\\CODEP 63 (Puy-de-Dôme)};
+                \node[lvl, below=of d] (c) {\textbf{Club}\\CST -- Club Subaquatique Thiernois};
+                \draw[arrow] (n) -- (r);
+                \draw[arrow] (r) -- (d);
+                \draw[arrow] (d) -- (c);
+            \end{tikzpicture}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item Comités régionaux et départementaux : les \textbf{organes déconcentrés}
+                \item Les \textbf{commissions} portent chaque activité, à chaque échelon :
+                    \begin{itemize}
+                        \item technique (cursus, brevets)
+                        \item médicale et de prévention
+                        \item environnement et biologie subaquatiques
+                        \item juridique, apnée, photo-vidéo, archéologie\ldots
+                    \end{itemize}
+                \item Le brevet N2 est délivré par le club
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Où trouver l'information ?}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Le réseau fédéral}
+                \begin{itemize}
+                    \item Le club et son DP
+                    \item Le site de la FFESSM : MFT, règlement médical, fiches de prévention
+                    \item Les sites des comités régional et départemental
+                    \item Les clubs locaux du lieu de plongée
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Les autorités}
+                \begin{itemize}
+                    \item Préfecture maritime : zones interdites, réglementation en mer
+                    \item Mairie, préfecture : lacs, carrières, arrêtés locaux
+                    \item Gestionnaires d'aires marines protégées
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{8pt}
+    \begin{block}{Réflexe}
+        Avant de plonger sur un site inconnu, se renseigner auprès d'un club local.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Réglementation : à retenir}
+    \begin{itemize}
+        \item \textbf{PE40} : 0--40\,m avec un GP, dès 14 ans
+        \item \textbf{PA20} : 0--20\,m en autonomie à 2 ou 3, dès 16 ans
+        \item Toujours sous l'autorité d'un \textbf{DP} présent sur le site
+        \item Documents : licence, CACI de moins d'un an, carte de niveau, carnet
+        \item Matériel : manomètre et gilet pour tous ; octopus et ordinateur en autonomie
+            et au-delà de 20\,m ; un parachute par palanquée
+        \item En autonomie, on est \textbf{coresponsable} de la palanquée
+    \end{itemize}
+\end{frame}

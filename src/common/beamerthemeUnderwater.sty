@@ -1,0 +1,272 @@
+%% beamerthemeUnderwater.sty
+%% -----------------------------------------------------------------
+%% "Underwater" Beamer theme - modern flat-design edition.
+%% Designed for diving-related presentations (FFESSM clubs / commissions).
+%% Colour palette is derived from the FFESSM and CST (Club Subaquatique
+%% Thiernois) logos: FFESSM blue for the background, CST teal as the
+%% main accent, and FFESSM red used sparingly (as in their own logo).
+%%
+%% Design language: flat solid colors, one accent color, geometric
+%% sans-serif headings, thin rules, a slim progress bar, and logo
+%% "chips" (white rounded cards) so PNG logos stay legible on a dark
+%% background regardless of the logo's own colors/transparency.
+%%
+%% USAGE
+%% -----
+%%   \usepackage{beamerthemeUnderwater}        % FFESSM logo only
+%%   \usepackage[cst]{beamerthemeUnderwater}   % FFESSM + CST logo
+%%
+%%   \ffessmlogo{images/ffessm-logo.png}
+%%   \clublogo{images/cst-logo.png}   % only used if [cst] option is set
+%% -----------------------------------------------------------------
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeUnderwater}[2026/08/30 v2.0 Underwater Beamer theme (modern flat) for FFESSM]
+
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{etoolbox}
+\RequirePackage[scaled=.92]{helvet}      % clean modern body sans (Helvetica-like)
+\renewcommand{\familydefault}{\sfdefault}
+
+%% -------------------------------------------------------------
+%% Package option: [cst] enables the optional second logo slot
+%% -------------------------------------------------------------
+\newtoggle{uw@showclublogo}
+\togglefalse{uw@showclublogo}
+
+\newtoggle{uw@transparentlogos}
+\togglefalse{uw@transparentlogos}
+
+\DeclareOption{showclublogo}{\toggletrue{uw@showclublogo}}
+\DeclareOption{transparentlogo}{\toggletrue{uw@transparentlogos}}
+\DeclareOption*{\PackageWarning{beamerthemeUnderwater}{Unknown option '\CurrentOption'}}
+\ProcessOptions\relax
+
+%% -------------------------------------------------------------
+%% Colour palette - derived from the FFESSM and CST (Club
+%% Subaquatique Thiernois) logos themselves, always on a blue
+%% "underwater" background:
+%%   - FFESSM blue  ~ RGB(60,111,180)
+%%   - FFESSM red   ~ RGB(190,0,39)   (used sparingly, as in their logo)
+%%   - CST teal     ~ RGB(49,149,163)
+%% -------------------------------------------------------------
+\definecolor{uwSurface}{RGB}{47,120,163}  % blue/teal blend - gradient top ("near surface")
+\definecolor{uwBg}{RGB}{11,38,66}         % deep FFESSM-blue - main background (gradient bottom)
+\definecolor{uwPanel}{RGB}{16,64,92}      % panel blue - block bodies / cards
+\definecolor{uwAccent}{RGB}{49,149,163}   % CST teal - headings, rules, bullets, block-title bar
+\definecolor{uwAccentRed}{RGB}{190,0,39}  % FFESSM red - used sparingly (title underline)
+\definecolor{uwAccent2}{RGB}{140,206,214} % light aqua/foam - bubble decorations
+\definecolor{uwText}{RGB}{240,247,250}    % near-white body text
+\definecolor{uwMuted}{RGB}{178,208,222}   % muted light-blue - subtitles/meta
+
+\setbeamercolor{background canvas}{bg=uwBg}
+\setbeamercolor{normal text}{fg=uwText, bg=uwBg}
+\setbeamercolor{structure}{fg=uwAccent}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=uwMuted}
+\setbeamercolor{frametitle}{fg=uwText, bg=uwBg}
+\setbeamercolor{block title}{fg=uwBg, bg=uwAccent}
+\setbeamercolor{block body}{fg=uwText, bg=uwPanel}
+\setbeamercolor{item}{fg=uwAccent}
+\setbeamercolor{footline}{fg=uwMuted, bg=uwBg}
+\setbeamercolor{page number in head/foot}{fg=uwMuted}
+\setbeamercolor{progress bar}{fg=uwAccent, bg=uwPanel}
+% Table of contents: light text on the dark background, accent bullets,
+% and non-current sections dimmed (not hidden) when a TOC highlights one.
+\setbeamercolor{section in toc}{fg=uwText}
+\setbeamercolor{subsection in toc}{fg=uwMuted}
+\setbeamertemplate{section in toc}{\textcolor{uwAccent}{\raisebox{0.15ex}{\rule{1ex}{1ex}}}\hspace{0.6em}\inserttocsection\par}
+\setbeamertemplate{sections/subsections in toc shaded}[default][40]
+
+\setbeamerfont{title}{series=\bfseries, size=\LARGE}
+\setbeamerfont{subtitle}{series=\mdseries, shape=\itshape}
+\setbeamerfont{frametitle}{series=\bfseries, size=\Large}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\textcolor{uwAccent}{\raisebox{0.15ex}{\rule{1ex}{1ex}}}}
+\setbeamertemplate{itemize subitem}{\textcolor{uwAccent2}{\textbullet}}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% Headings use a geometric sans (Avant Garde clone) for a more
+% "modern flat" feel than the body text font.
+\newcommand{\uwheadingfont}{\fontfamily{pag}\selectfont}
+
+%% -------------------------------------------------------------
+%% Logo storage
+%% -------------------------------------------------------------
+\def\uw@ffessmlogo{}
+\def\uw@clublogo{}
+
+% \ffessmlogo{<path>} : register the FFESSM logo (mandatory slot)
+\newcommand{\ffessmlogo}[1]{\gdef\uw@ffessmlogo{#1}}
+% \clublogo{<path>} : register the CST logo (only shown if [cst] option set)
+\newcommand{\clublogo}[1]{\gdef\uw@clublogo{#1}}
+
+% Draws a logo (if set) inside a small white rounded "chip" so any PNG
+% logo (colored, or with a transparent background) stays legible on
+% the dark theme. #1 = logo macro, #2 = chip height.
+\newcommand{\uw@logochip}[2]{%
+  \ifdefempty{#1}{}{%
+    \iftoggle{uw@transparentlogos}{%
+      % Transparent version: just the image
+      \tikz[baseline=-0.5ex]\node[inner sep=0pt] {\includegraphics[height=#2]{#1}};%
+    }{%
+      % Default version: white chip background
+      \tikz[baseline=-0.5ex]\node[fill=white, rounded corners=3pt, inner sep=0.45em] {\includegraphics[height=#2]{#1}};%
+    }%
+  }%
+}
+
+% Draws a small flat-icon diver silhouette (thick round-capped strokes,
+% fully opaque so overlapping limb segments merge seamlessly), plus a
+% short trail of exhaled bubbles. Drawn at local scale; place/scale it
+% with an enclosing scope (xshift, yshift, scale) where it's used.
+\newcommand{\uw@diver}{%
+  \begin{scope}[rotate=-18, uwSurface]
+    \draw[line width=0.30cm, line cap=round] (2.10,0.68) -- (1.30,0.46); % tank
+    \draw[line width=0.42cm, line cap=round] (2.35,0.38) -- (1.10,0.05); % torso
+    \fill (2.62,0.55) circle (0.30); % head
+    \draw[line width=0.17cm, line cap=round] (2.30,0.45) -- (2.78,0.15); % arm (upper)
+    \draw[line width=0.15cm, line cap=round] (2.78,0.15) -- (3.18,-0.10); % arm (fore)
+    \draw[line width=0.24cm, line cap=round] (1.10,0.05) -- (0.55,-0.18); % thigh
+    \draw[line width=0.19cm, line cap=round] (0.55,-0.18) -- (0.05,-0.02); % lower leg
+    \fill (-0.02,-0.02) % fin
+      .. controls (-0.45,-0.05) and (-0.70,0.12) .. (-0.55,0.28)
+      .. controls (-0.35,0.22) and (-0.10,0.10) .. (0.10,-0.05)
+      -- cycle;
+  \end{scope}
+  \fill[uwAccent2,opacity=0.5] (2.55,1.15) circle (0.055); % exhaled bubbles
+  \fill[uwAccent2,opacity=0.4] (2.68,1.42) circle (0.04);
+  \fill[uwAccent2,opacity=0.3] (2.60,1.68) circle (0.028);
+}
+
+%% -------------------------------------------------------------
+%% Background: sea-blue gradient (surface -> depth) plus a few
+%% sober, low-opacity "diving" touches (rising bubbles, soft glows,
+%% a diver silhouette in the corner) kept along the edges/corners so
+%% the text area stays fully clear and legible everywhere.
+%% -------------------------------------------------------------
+\setbeamertemplate{background}{
+\begin{tikzpicture}[remember picture, overlay]
+  \shade[top color=uwSurface, bottom color=uwBg]
+    (current page.south west) rectangle (current page.north east);
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    % soft corner glows (very low opacity, stay out of the text zone)
+    \fill[uwPanel, opacity=0.45]
+      ($(current page.south east)+(-0.9,0)$) circle (3.4);
+    \fill[uwAccent2, opacity=0.08]
+      ($(current page.north east)+(-0.4,0.3)$) circle (2.0);
+    % diver silhouette, sitting inside the bottom-right corner glow
+    \begin{scope}[shift={($(current page.south east)+(-4.3,1.7)$)}, scale=1.0]
+      \uw@diver
+    \end{scope}
+    % rising bubbles, hand-placed along the left margin only
+    \foreach \bx/\by/\br in {0.35/1.1/0.05, 0.55/2.4/0.03, 0.30/3.6/0.04,
+      0.60/5.4/0.03, 0.40/6.6/0.035, 0.50/0.4/0.03} {
+      \fill[uwAccent2, opacity=0.28] ($(current page.south west)+(\bx,\by)$) circle (\br);
+    }
+    % rising bubbles, hand-placed along the right margin only
+    \foreach \bx/\by/\br in {0.45/1.6/0.045, 0.30/3.0/0.03, 0.55/4.5/0.05,
+      0.35/6.0/0.03, 0.60/6.9/0.03} {
+      \fill[uwAccent2, opacity=0.28] ($(current page.south east)-(\bx,-\by)$) circle (\br);
+    }
+  \end{scope}
+  % left edge accent spine
+  \fill[uwAccent] (current page.south west) rectangle
+    ($(current page.north west)+(0.06,0)$);
+\end{tikzpicture}
+}
+
+%% -------------------------------------------------------------
+%% Frame title: flat, left-aligned, accent marker + thin rule
+%% -------------------------------------------------------------
+% Redefines how Beamer builds the header (title section) for every slide
+\setbeamertemplate{frametitle}{
+  
+  % Adds 10 points of vertical space at the very top of the slide
+  \vspace{5pt}
+  % Pushes everything to the right by 1.1em to create a left margin. 
+  % The '%' at the end stops LaTeX from adding an invisible extra space.
+  \hspace{1.1em}%
+  % Draws the teal accent square (0.9em width by 0.9em height), 
+  % then adds a small horizontal gap (0.55em) before the text begins.
+  \textcolor{uwAccent}{\rule{0.9em}{0.9em}}\hspace{0.55em}%
+  % Sets the custom font, size, and color, injects the slide's main title 
+  % (\insertframetitle), and forces a line break (\par).
+  {\uwheadingfont\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par
+  % Checks if a subtitle exists. (Note: \empty is what causes the extra space bug 
+  % you noticed earlier because Beamer leaves subtitles as \@empty, not \empty).
+  % The \else means "if the subtitle is NOT empty, do the following:"
+  \ifx\insertframesubtitle\empty\else
+    % Indents the subtitle by 2.55em so it aligns with the main text (bypassing the square),
+    % applies smaller font/color, injects the subtitle text, and forces a line break (\par).
+    \hspace{2.55em}{\small\usebeamercolor[fg]{subtitle}\insertframesubtitle}\par
+  % Ends the if-condition block
+  \fi
+  \vspace{-15pt}
+  % Adds the 1.1em left margin again, then draws a thin line (0.6pt height).
+  % \dimexpr\paperwidth-2.2em dynamically calculates the line's width to span 
+  % the full screen minus the left and right margins (1.1em + 1.1em = 2.2em).
+  \hspace{1.1em}\textcolor{uwAccent}{\rule{\dimexpr\paperwidth-2.2em}{0.6pt}}
+  % Adds a 4-point vertical gap below the line before your main slide content begins.
+  \vspace{4pt}
+}
+
+%% -------------------------------------------------------------
+%% Footline: slim accent progress bar + meta row with logo chips
+%% -------------------------------------------------------------
+\setbeamertemplate{footline}{
+  % On a fresh compile (no .aux yet), \inserttotalframenumber defaults to 1
+  % while \insertframenumber keeps counting up: guard against that ratio
+  % exceeding 1, which would otherwise blow up the rule's width past TeX's
+  % maximum dimension a few frames in.
+  \ifnum\insertframenumber>\inserttotalframenumber
+    \def\uwprog{1}%
+  \else
+    \pgfmathsetmacro{\uwprog}{\insertframenumber/\inserttotalframenumber}%
+  \fi
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2pt,dp=0pt]{progress bar}
+    \color{uwAccent}\rule{\uwprog\paperwidth}{2pt}%
+  \end{beamercolorbox}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.1ex,dp=1.3ex,leftskip=1.1em,rightskip=1.1em]{footline}
+    \footnotesize\insertshorttitle
+    \hfill
+    \iftoggle{uw@showclublogo}{\uw@logochip{\uw@clublogo}{1.7ex}\hspace{0.5em}}{}%
+    \uw@logochip{\uw@ffessmlogo}{1.7ex}%
+    \hspace{0.9em}\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}
+}
+
+%% -------------------------------------------------------------
+%% Title page: logo chips top-right, big flat heading, thin rule
+%% -------------------------------------------------------------
+\setbeamertemplate{title page}{
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, xshift=-1.1em, yshift=-1em] at (current page.north east) {%
+    \iftoggle{uw@showclublogo}{%
+      \uw@logochip{\uw@ffessmlogo}{1.9cm}\hspace{0.6em}\uw@logochip{\uw@clublogo}{1.9cm}%
+    }{%
+      \uw@logochip{\uw@ffessmlogo}{1.9cm}%
+    }%
+  };
+\end{tikzpicture}
+\vspace{1.9cm}
+\hspace{1.3em}%
+\begin{minipage}{0.82\paperwidth}
+  {\uwheadingfont\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \vspace{2pt}
+  \textcolor{uwAccentRed}{\rule{3.2cm}{2pt}}\par
+  \vspace{10pt}
+  {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+  \vspace{1.4cm}
+  {\small\color{uwText}\insertauthor\par}
+  {\small\color{uwMuted}\insertinstitute\par}
+  \vspace{4pt}
+  {\small\color{uwMuted}\insertdate\par}
+\end{minipage}
+}
+
+\endinput
